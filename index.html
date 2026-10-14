@@ -3,8 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mahesh Ambekar — Android Team Lead • Portfolio</title>
-  <meta name="description" content="Android Team Lead • Jetpack Compose • Kotlin • Clean Architecture — Portfolio" />
+  <title>Mahesh Ambekar — Senior Android Engineer • Portfolio</title>
+  <meta name="description" content="Senior Android Engineer • Kotlin • Jetpack Compose • Clean Architecture • Media streaming &amp; performance — Portfolio" />
+  <meta name="theme-color" content="#071020" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mahesh Ambekar — Senior Android Engineer" />
+  <meta property="og:description" content="10+ years building Android apps at scale for mobile and TV. Kotlin, Jetpack Compose, Clean Architecture, performance." />
   <style>
     :root{
       --bg:#0f1724; /* dark navy */
@@ -147,6 +151,40 @@
 
     /* when header has the 'open' class, show mobile nav */
     header.open .mobile-nav{display:flex}
+  
+    /* ---- additions ---- */
+    html{scroll-behavior:smooth}
+    .card[id]{scroll-margin-top:16px}
+    h2{margin:0 0 10px;font-size:18px}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    /* .row (display:flex) outranks the plain nav{display:none} mobile rule, so target the id */
+    @media (max-width:740px){#main-nav{display:none}}
+    /* phone header: button stays top-right, dropdown is opaque so it stays readable over content */
+    @media (max-width:740px){
+      header{flex-wrap:nowrap;align-items:flex-start}
+      .brand{flex:1}
+      .hamburger{flex-shrink:0}
+      .mobile-nav{background:#0b1220}
+    }
+
+    /* stats strip */
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+    .stat{padding:14px 16px}
+    .stat strong{display:block;font-size:22px;line-height:1.2;color:var(--accent)}
+    .stat span{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+    @media (max-width:740px){.stats{grid-template-columns:1fr 1fr}.stat strong{font-size:18px}}
+
+    /* experience */
+    .job + .job{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.05)}
+    .job-head{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;align-items:baseline}
+    .job-head h3{margin:0;font-size:16px}
+    .job ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.55}
+    .job li + li{margin-top:4px}
+
+    /* grouped skills */
+    .skill-group + .skill-group{margin-top:14px}
+    .skill-group h4{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
   </style>
 </head>
 <body>
@@ -156,24 +194,41 @@
       <div class="brand">
         <div class="avatar">MA</div>
         <div style="min-width:0">
-          <h1>Mahesh Ambekar — Android Lead Engineer</h1>
-          <p class="lead">I build scalable, modern Android apps with Kotlin, Jetpack Compose and clean architecture.<br>I lead teams, design features, and deliver impact for millions of users.</p>
+          <h1>Mahesh Ambekar — Senior Android Engineer</h1>
+          <p class="lead">I build scalable, high-performance Android apps for mobile and TV with Kotlin, Jetpack Compose and Clean Architecture.<br>I own features end to end, mentor engineers, and ship for millions of users.</p>
         </div>
       </div>
 
       <!-- Desktop nav (hidden on small screens) -->
       <nav id="main-nav" class="row" aria-label="Main navigation">
+        <a class="btn" href="#about">About</a>
+        <a class="btn" href="#experience">Experience</a>
         <a class="btn" href="#projects">Projects</a>
         <a class="btn" href="#blog">Blog</a>
         <a class="btn" href="#contact">Contact</a>
       </nav>
+    <button class="hamburger" id="hamburger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">&#9776;</button>
+      <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+      </div>
     </header>
+
+    <section class="stats" aria-label="Career highlights">
+      <div class="card stat"><strong>10+ years</strong><span>Android experience, mobile &amp; TV</span></div>
+      <div class="card stat"><strong>10M+</strong><span>Downloads on flagship apps</span></div>
+      <div class="card stat"><strong>9.05% &rarr; 0.10%</strong><span>JioPhotos crash rate</span></div>
+      <div class="card stat"><strong>5% &rarr; 0.05%</strong><span>JioPhotos ANR rate</span></div>
+    </section>
 
     <main class="layout">
       <section>
         <div class="card" id="about">
           <h2>About</h2>
-          <p class="small">I'm an Android developer with 10+ years of experience building consumer apps at scale. I specialize in Jetpack Compose, clean architecture, performance optimization and mentoring engineering teams. I enjoy building features that are robust, maintainable, and delightful.</p>
+          <p class="small">I'm a Senior Android Engineer with 10+ years of experience building consumer apps at scale across mobile and Android TV. I specialize in Kotlin, Jetpack Compose, Clean Architecture, media streaming and performance optimization. Most recently I took JioPhotos from a 9.05% crash rate to 0.10% and from a 5% ANR rate to 0.05%. I mentor four Android engineers across three apps, and I enjoy building features that are robust, maintainable, and delightful.</p>
           <div style="margin-top:12px" class="grid-2">
             <div>
               <h4 style="margin:6px 0">Current focus</h4>
@@ -182,8 +237,29 @@
 
             <div>
               <h4 style="margin:6px 0">Looking for</h4>
-              <p class="small">Senior/Lead Android roles where I can architect, design, and develop scalable mobile platforms while mentoring teams.</p>
+              <p class="small">Senior Android Engineer roles where I can architect, design, and develop scalable mobile and TV platforms while mentoring engineers.</p>
             </div>
+          </div>
+        </div>
+
+        <div class="card" id="experience" style="margin-top:18px">
+          <h2>Experience</h2>
+          <div class="job">
+            <div class="job-head"><h3>Senior Android Engineer • Reliance Jio</h3><span class="meta">Mar 2020 – Present</span></div>
+            <ul>
+              <li>Mentor 4 Android engineers across 3 apps, driving architecture, modularization, testing and code-review standards.</li>
+              <li>Cut the JioPhotos crash rate from 9.05% to 0.10% and ANR rate from 5% to 0.05% through root-cause profiling and memory-management fixes.</li>
+              <li>Revamped the JioPhotos mobile app (new UI, radio playback) and the JioPhotos Android TV/STB app (legacy Views to Jetpack Compose and Clean Architecture).</li>
+              <li>Built and scaled JioAICloud (10M+ downloads), including the Events module with real-time uploads, QR onboarding and AI face clustering.</li>
+              <li>Led the migration of legacy Java codebases to Kotlin and Clean Architecture; integrated JioAds and analytics SDKs.</li>
+            </ul>
+          </div>
+          <div class="job">
+            <div class="job-head"><h3>Senior Android Developer • Xtreme Media</h3><span class="meta">Sep 2015 – Dec 2019</span></div>
+            <ul>
+              <li>Built Android apps with complex UI, media streaming and third-party SDK integrations for client products.</li>
+              <li>Resolved high-priority production issues and mentored junior developers on coding standards and reviews.</li>
+            </ul>
           </div>
         </div>
 
@@ -195,7 +271,7 @@
               <div class="thumb">JioAICloud</div>
               <div>
                 <h3>JioAICloud • 10M+ downloads</h3>
-                <div class="meta">Lead Android Developer • Compose, Kotlin, Coroutine, Hilt, Paging 3<br>2023–Present</div>
+                <div class="meta">Senior Android Engineer • Compose, Kotlin, Coroutines, Hilt, Paging 3<br>2023–Present</div>
                 <p class="small" style="margin-top:8px">Built the <strong>Events module</strong> from scratch using <strong>Clean Architecture</strong> and <strong>Jetpack Compose</strong>. Enabled real-time photo capture, upload, and sharing with <strong>QR-based event access</strong>, ensuring a seamless user experience aligned with the <strong>Jio Design System</strong>. Mentored a team of 4 developers.</p>
                 <div class="tags">
                   <span class="tag">Clean Architecture</span>
@@ -206,16 +282,72 @@
             </article>
 
             <article class="project">
+              <div class="thumb">Photos</div>
+              <div>
+                <h3>JioPhotos Mobile • 100K+ downloads</h3>
+                <div class="meta">Senior Android Engineer • Kotlin, Memory Management, Profiling</div>
+                <p class="small" style="margin-top:8px">Led a full revamp of the app with a <strong>new UI</strong> and a <strong>radio playback</strong> feature, and re-architected memory management for large media libraries. Cut the <strong>crash rate from 9.05% to 0.10%</strong> and the <strong>ANR rate from 5% to 0.05%</strong> through targeted memory-leak fixes and performance profiling.</p>
+                <div class="tags">
+                  <span class="tag">Memory Management</span>
+                  <span class="tag">Crash &amp; ANR Reduction</span>
+                  <span class="tag">Performance</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
               <div class="thumb">JioPhotos</div>
               <div>
-                <h3>JioPhotos STB • 7M+ downloads</h3>
-                <div class="meta">Senior Android Developer • DLNA, Kotlin, Android TV<br>2020-Present</div>
-                <p class="small" style="margin-top:8px">Built <strong>JioPhotos</strong>, a DLNA-based Android TV app for seamless media streaming and playback across devices. Aggregated content from <strong>HDD, JioCloud, Google Photos, Facebook,</strong> and <strong>Instagram</strong>, and added live streaming support to <strong>Facebook</strong> and <strong>YouTube</strong> via USB cameras.</p>
+                <h3>JioPhotos STB • 5M+ downloads</h3>
+                <div class="meta">Senior Android Engineer • Kotlin, Jetpack Compose, Android TV, DLNA<br>2020–Present</div>
+                <p class="small" style="margin-top:8px">Built <strong>JioPhotos</strong>, a DLNA-based Android TV app for seamless media streaming and playback across devices. Aggregated content from <strong>HDD, JioCloud, Google Photos, Facebook,</strong> and <strong>Instagram</strong>, and added live streaming support to <strong>Facebook</strong> and <strong>YouTube</strong> via USB cameras. Later revamped the app from a legacy View-based UI to <strong>Jetpack Compose</strong> and <strong>Clean Architecture</strong> on the latest tech stack.</p>
                 <div class="tags">
                     <span class="tag">DLNA</span>
                     <span class="tag">Android TV</span>
                     <span class="tag">Media Player</span>
                     <span class="tag">Kotlin</span>
+                    <span class="tag">Jetpack Compose</span>
+                    <span class="tag">Clean Architecture</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="thumb">JioHome</div>
+              <div>
+                <h3>JioHome • 10M+ downloads</h3>
+                <div class="meta">Senior Android Engineer • Mobile &amp; STB</div>
+                <p class="small" style="margin-top:8px">Enabled <strong>cross-device viewing</strong> between smartphone and STB, and added support for browsing <strong>HDD and pen-drive content</strong> connected to the home device directly from the mobile app.</p>
+                <div class="tags">
+                  <span class="tag">Cross-device</span>
+                  <span class="tag">Media Browsing</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="thumb">Files</div>
+              <div>
+                <h3>File Manager • JioBook</h3>
+                <div class="meta">Senior Android Engineer • JioBook device</div>
+                <p class="small" style="margin-top:8px">Built a <strong>File Manager</strong> app to browse, organize and manage on-device and external storage, with core file operations (browse, search, copy/move, delete) and a UI optimized for the JioBook form factor.</p>
+                <div class="tags">
+                  <span class="tag">File Operations</span>
+                  <span class="tag">Storage Management</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project">
+              <div class="thumb">BLE Nav</div>
+              <div>
+                <h3>Indoor Navigation • B2B App</h3>
+                <div class="meta">Android Developer • BLE, Trilateration, Kalman Filter</div>
+                <p class="small" style="margin-top:8px">Built <strong>BLE-based indoor navigation</strong> using <strong>trilateration</strong> and a <strong>Kalman Filter</strong> for real-time positioning, with shortest-path routing and real-time tracking.</p>
+                <div class="tags">
+                  <span class="tag">BLE</span>
+                  <span class="tag">Kalman Filter</span>
+                  <span class="tag">Routing</span>
                 </div>
               </div>
             </article>
@@ -275,18 +407,64 @@
       <aside>
         <div class="card section">
           <h3>Skills & Tech Stack</h3>
-          <div style="margin-top:10px" class="skills">
-            <span class="skill">Kotlin</span>
-            <span class="skill">Java</span>
-            <span class="skill">Jetpack Compose</span>
-            <span class="skill">Dependency Injection</span>
-            <span class="skill">Paging 3</span>
-            <span class="skill">Coroutines & Flow</span>
-            <span class="skill">Security</span>
-            <span class="skill">App Optimization</span>
-            <span class="skill">Profiling & Debugging</span>
-            <span class="skill">Agile Methodology</span>
-            <span class="skill">Unit Testing</span>
+          <div style="margin-top:10px">
+            <div class="skill-group">
+              <h4>Core</h4>
+              <div class="skills">
+                <span class="skill">Kotlin</span>
+                <span class="skill">Java</span>
+                <span class="skill">Jetpack Compose</span>
+                <span class="skill">Android Views</span>
+                <span class="skill">MVVM</span>
+                <span class="skill">Clean Architecture</span>
+                <span class="skill">SOLID</span>
+                <span class="skill">Modularization</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>Async &amp; Data</h4>
+              <div class="skills">
+                <span class="skill">Coroutines &amp; Flow</span>
+                <span class="skill">Dependency Injection (Hilt/Dagger)</span>
+                <span class="skill">Paging 3</span>
+                <span class="skill">Room</span>
+                <span class="skill">DataStore</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>Libraries &amp; Media</h4>
+              <div class="skills">
+                <span class="skill">Retrofit</span>
+                <span class="skill">Volley</span>
+                <span class="skill">Glide</span>
+                <span class="skill">Coil</span>
+                <span class="skill">Lottie</span>
+                <span class="skill">ExoPlayer</span>
+                <span class="skill">VLC</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>Performance &amp; Quality</h4>
+              <div class="skills">
+                <span class="skill">App Optimization</span>
+                <span class="skill">Profiling &amp; Debugging</span>
+                <span class="skill">Crash &amp; ANR Analysis</span>
+                <span class="skill">Memory Management</span>
+                <span class="skill">Security</span>
+                <span class="skill">Unit Testing (JUnit, Mockito)</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>Tools &amp; Practices</h4>
+              <div class="skills">
+                <span class="skill">Git</span>
+                <span class="skill">Azure CI/CD</span>
+                <span class="skill">Firebase</span>
+                <span class="skill">Google Play Console</span>
+                <span class="skill">Ad &amp; Analytics SDKs (JioAds)</span>
+                <span class="skill">Agile Methodology</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -294,12 +472,14 @@
           <h4>Contact</h4>
           <div class="small" style="margin-top:6px">Email: <a href="mailto:mahesh31.ambekar@gmail.com" target="_blank">mahesh31.ambekar@gmail.com</a></div>
           <div class="small">LinkedIn: <a href="https://www.linkedin.com/in/mahesh-ambekar-622201b9/" target="_blank">linkedin.com/in/mahesh-ambekar</a></div>
-          <div class="small">GitHub: <a href="https://github.com/mahesh311" target="_blank">github.com/mahesh-ambekar</a></div>
         </div>
 
         <div class="card section">
           <h4>Highlights</h4>
           <ul class="small" style="margin-top:8px;padding-left:18px">
+            <li>Cut JioPhotos crash rate from 9.05% to 0.10% and ANR rate from 5% to 0.05%</li>
+            <li>Revamped the JioPhotos Android TV app onto Jetpack Compose and Clean Architecture</li>
+            <li>Mentoring 4 Android engineers across 3 apps</li>
             <li>Modernized legacy modules using Jetpack Compose and Kotlin Flow</li>
             <li>Improved technical documentation and internal knowledge base</li>
             <li>Optimized app startup time by 40%</li>
@@ -310,7 +490,7 @@
     </main>
 
     <footer>
-      <div class="small">© 2025 Mahesh Ambekar — Android Lead Engineer • Built with Jetpack Compose, Kotlin & ☕</div>
+      <div class="small">© 2026 Mahesh Ambekar — Senior Android Engineer • Built with Jetpack Compose, Kotlin & ☕</div>
     </footer>
 
   </div>
